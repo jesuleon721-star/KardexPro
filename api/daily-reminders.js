@@ -21,7 +21,7 @@ export default async function handler(req, res) {
       },
       body: JSON.stringify({
         from: 'KardexPro <onboarding@resend.dev>',
-        to: ['TU_CORREO@gmail.com'], // Cámbialo por tu correo para probar
+        to: ['jesu.leon721@gmail.com'], 
         subject: '⏰ Recordatorio diario de KardexPro',
         html: `
           <h2>¡Buenos días desde KardexPro!</h2>
