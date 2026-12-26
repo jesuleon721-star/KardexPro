@@ -1513,6 +1513,7 @@
             window.kpState.agenda = (profile && Array.isArray(profile.agenda)) ? profile.agenda : [];
             if (typeof window.renderMallaAndStats === "function") window.renderMallaAndStats();
             if (typeof window.renderAgenda === "function") window.renderAgenda();
+            if (typeof window.switchDemoTab === "function") window.switchDemoTab("malla");
         }
 
         // Guardar cambios de malla/agenda en Firestore
@@ -1686,11 +1687,7 @@
             // Forzar renderizado y abrir directamente la pestaña de Malla Oficial
             if (typeof window.renderMallaAndStats === "function") window.renderMallaAndStats();
             if (typeof window.renderAgenda === "function") window.renderAgenda();
-            setTimeout(() => {
-                if (typeof window.switchDemoTab === "function") {
-                    window.switchDemoTab('malla');
-                }
-            }, 0);
+            if (typeof window.switchDemoTab === "function") window.switchDemoTab('malla');
         }
         window.finishOnboardingWithTemplate = () => completeOnboarding('template');
         window.finishOnboardingEmpty = () => completeOnboarding('empty');
