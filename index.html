@@ -1,4 +1,4 @@
-<!-- ... existing code ... -->
+
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="KardexPro">
     <meta name="description" content="KardexPro: Gestor Académico, Simulador de Promedios y Créditos, Horarios, Agenda e IA de Estudio.">
@@ -1660,17 +1660,31 @@
             const courses = mode === 'empty'
                 ? []
                 : (typeof window.getOfficialCoursesCopy === "function" ? window.getOfficialCoursesCopy(career) : []);
+            const statusMsg = document.getElementById("onb-status-msg");
+            if (statusMsg) statusMsg.textContent = "Cargando tu panel...";
+
+            // Actualizar estado local inmediatamente
+            window.kpState.career = career;
+            window.kpState.courses = courses;
+            window.kpState.agenda = window.kpState.agenda || [];
+
             const user = auth ? auth.currentUser : null;
             if (user && db) {
-                await saveUserProfile(user.uid, { career, sede, courses, agenda: [] });
-                const snap = await getDoc(doc(db, "users", user.uid));
-                showAppShellForUser(snap.exists() ? snap.data() : { career, sede, courses }, user);
+                try {
+                    await saveUserProfile(user.uid, { career, sede, courses, agenda: [] });
+                    const snap = await getDoc(doc(db, "users", user.uid));
+                    showAppShellForUser(snap.exists() ? snap.data() : { career, sede, courses }, user);
+                } catch (e) {
+                    console.warn("No se pudo guardar onboarding en la nube, entrando localmente:", e);
+                    showAppShellForUser({ name: user.displayName || user.email || "Estudiante", career, sede, courses }, user);
+                }
             } else {
-                window.kpState.career = career;
-                window.kpState.courses = courses;
-                if (typeof window.renderMallaAndStats === "function") window.renderMallaAndStats();
-                if (typeof window.quickLoginDemoProfile === "function") window.quickLoginDemoProfile();
+                showAppShellForUser({ name: "Estudiante Demo", career, sede, courses }, null);
             }
+
+            // Forzar renderizado y abrir directamente la pestaña de Malla Oficial
+            if (typeof window.renderMallaAndStats === "function") window.renderMallaAndStats();
+            if (typeof window.renderAgenda === "function") window.renderAgenda();
             if (typeof window.switchDemoTab === "function") {
                 window.switchDemoTab('malla');
             }
