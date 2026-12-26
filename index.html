@@ -902,10 +902,14 @@
 
     <!-- CONTENEDOR PRINCIPAL DE LA APP (Oculto mientras se ve la Landing Page) -->
     <div id="main-app-shell" class="hidden min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col">
-        <!-- Barra Superior de la App -->
+        <!-- Barra Superior de la App con Menú Hamburguesa -->
         <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
+                    <!-- Botón Menú Hamburguesa -->
+                    <button type="button" onclick="toggleKpSidebar(true)" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center text-sm transition-colors shrink-0" title="Abrir menú de secciones">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
                     <div class="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-center shadow-sm p-1 shrink-0">
                         <svg viewBox="0 0 64 64" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo KardexPro">
                             <defs>
@@ -938,20 +942,58 @@
                 </div>
 
                 <div class="flex items-center gap-2">
+                    <button type="button" onclick="toggleKpPrivacy()" id="btn-kp-privacy" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center text-xs transition-colors" title="Modo privacidad (ocultar notas)">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
                     <button type="button" onclick="toggleLpTheme()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center text-xs transition-colors" title="Cambiar tema">
                         <i class="fa-solid fa-moon dark:hidden"></i>
                         <i class="fa-solid fa-sun hidden dark:inline text-amber-400"></i>
                     </button>
-                    <button type="button" onclick="exitDemoToLanding()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-extrabold transition-colors flex items-center gap-1.5">
-                        <i class="fa-solid fa-arrow-left"></i>
-                        <span class="hidden sm:inline">Volver al inicio</span>
+                    <button type="button" onclick="window.cloudSignOut ? window.cloudSignOut() : exitDemoToLanding()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-extrabold transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span class="hidden sm:inline">Salir</span>
                     </button>
                 </div>
             </div>
         </header>
 
-        <!-- Contenido Principal del Panel Demo -->
-        <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 w-full flex-1 space-y-6">
+        <!-- Drawer / Menú Desplegable con las 7 Secciones -->
+        <div id="kp-sidebar-overlay" onclick="toggleKpSidebar(false)" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs"></div>
+        <aside id="kp-sidebar" class="fixed top-0 left-0 z-50 h-full w-72 max-w-[85vw] bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-2xl transform -translate-x-full transition-transform duration-200 flex flex-col">
+            <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <span class="font-black text-sm text-[#1E1B4B] dark:text-white">Menú <span class="text-[#0D9488] dark:text-emerald-400">KardexPro</span></span>
+                <button type="button" onclick="toggleKpSidebar(false)" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center text-xs"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <nav class="p-3 space-y-1 flex-1 overflow-y-auto text-xs font-bold">
+                <button type="button" onclick="switchDemoTab('resumen'); toggleKpSidebar(false);" data-nav="resumen" class="kp-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 transition-colors">
+                    <i class="fa-solid fa-chart-pie w-4 text-center"></i> 1. Resumen & Promedios
+                </button>
+                <button type="button" onclick="switchDemoTab('malla'); toggleKpSidebar(false);" data-nav="malla" class="kp-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <i class="fa-solid fa-table-cells w-4 text-center"></i> 2. Malla & Simulador
+                </button>
+                <button type="button" onclick="switchDemoTab('mapa'); toggleKpSidebar(false);" data-nav="mapa" class="kp-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <i class="fa-solid fa-diagram-project w-4 text-center"></i> 3. Mapa Curricular
+                </button>
+                <button type="button" onclick="switchDemoTab('horario'); toggleKpSidebar(false);" data-nav="horario" class="kp-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <i class="fa-solid fa-calendar-week w-4 text-center"></i> 4. Horario & Inscripción
+                </button>
+                <button type="button" onclick="switchDemoTab('agenda'); toggleKpSidebar(false);" data-nav="agenda" class="kp-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <i class="fa-solid fa-stopwatch w-4 text-center"></i> 5. Agenda & Parciales
+                </button>
+                <button type="button" onclick="switchDemoTab('repaso'); toggleKpSidebar(false);" data-nav="repaso" class="kp-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <i class="fa-solid fa-trophy w-4 text-center"></i> 6. Niveles de Repaso (XP)
+                </button>
+                <button type="button" onclick="switchDemoTab('apuntes'); toggleKpSidebar(false);" data-nav="apuntes" class="kp-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <i class="fa-solid fa-wand-magic-sparkles w-4 text-center"></i> 7. Apuntes & IA
+                </button>
+            </nav>
+            <div class="p-3 border-t border-slate-200 dark:border-slate-800 text-[10px] text-slate-400 text-center">
+                Sincronización en la nube activa • v2.0
+            </div>
+        </aside>
+
+        <!-- Contenido Principal del Panel Completo -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 w-full flex-1 space-y-6">
             <!-- Banner de Bienvenida -->
             <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
                 <div class="space-y-1">
@@ -961,12 +1003,14 @@
                     <h2 id="banner-student-identity" class="text-lg sm:text-xl font-black tracking-tight">Estudiante de Prueba</h2>
                     <p id="banner-student-program" class="text-xs text-slate-300">Plan de Estudios: Ingeniería Biológica • Sede de La Paz</p>
                 </div>
-                <div class="flex flex-wrap gap-2">
-                    <button type="button" onclick="switchDemoTab('resumen')" class="demo-tab-btn px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold transition-all" data-tab="resumen">Resumen</button>
-                    <button type="button" onclick="switchDemoTab('malla')" class="demo-tab-btn px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all" data-tab="malla">Malla Oficial</button>
-                    <button type="button" onclick="switchDemoTab('calculadora')" class="demo-tab-btn px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all" data-tab="calculadora">¿Cuánto necesito?</button>
-                    <button type="button" onclick="switchDemoTab('horario')" class="demo-tab-btn px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all" data-tab="horario">Horario</button>
-                    <button type="button" onclick="switchDemoTab('agenda')" class="demo-tab-btn px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all" data-tab="agenda">Agenda</button>
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="switchDemoTab('resumen')" class="demo-tab-btn px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold transition-all" data-tab="resumen">Resumen</button>
+                    <button type="button" onclick="switchDemoTab('malla')" class="demo-tab-btn px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all" data-tab="malla">Malla</button>
+                    <button type="button" onclick="switchDemoTab('mapa')" class="demo-tab-btn px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all" data-tab="mapa">Mapa</button>
+                    <button type="button" onclick="switchDemoTab('horario')" class="demo-tab-btn px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all" data-tab="horario">Horario</button>
+                    <button type="button" onclick="switchDemoTab('agenda')" class="demo-tab-btn px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all" data-tab="agenda">Agenda</button>
+                    <button type="button" onclick="switchDemoTab('repaso')" class="demo-tab-btn px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all" data-tab="repaso">Repaso</button>
+                    <button type="button" onclick="switchDemoTab('apuntes')" class="demo-tab-btn px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all" data-tab="apuntes">IA</button>
                 </div>
             </div>
 
@@ -975,7 +1019,7 @@
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
                     <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                         <div class="text-[11px] font-bold text-slate-500">P.A.P.A. Acumulado</div>
-                        <div id="kpi-papa" class="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400 mt-1">0.00</div>
+                        <div id="kpi-papa" class="sensitive-data text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400 mt-1">0.00</div>
                         <div id="kpi-papa-label" class="text-[10px] text-slate-400 mt-1">Marca tus notas en Malla</div>
                     </div>
                     <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -995,34 +1039,42 @@
                     </div>
                 </div>
 
-                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">Progreso por Tipología de Créditos</h3>
-                        <button type="button" onclick="switchDemoTab('malla')" class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 hover:underline">Editar materias en Malla →</button>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-7 p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">Progreso por Tipología de Créditos</h3>
+                            <button type="button" onclick="switchDemoTab('malla')" class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 hover:underline">Editar materias en Malla →</button>
+                        </div>
+                        <div id="typology-bars" class="space-y-3 text-xs pt-1">
+                            <div>
+                                <div class="flex justify-between font-bold mb-1"><span>Fundamentación</span><span id="typ-fund-txt">0 / 0 cr.</span></div>
+                                <div class="h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div id="typ-fund-bar" class="h-full bg-emerald-500 rounded-full transition-all" style="width: 0%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-bold mb-1"><span>Disciplinar / Profesional</span><span id="typ-disc-txt">0 / 0 cr.</span></div>
+                                <div class="h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div id="typ-disc-bar" class="h-full bg-blue-500 rounded-full transition-all" style="width: 0%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-bold mb-1"><span>Libre Elección</span><span id="typ-libre-txt">0 / 0 cr.</span></div>
+                                <div class="h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div id="typ-libre-bar" class="h-full bg-amber-500 rounded-full transition-all" style="width: 0%"></div></div>
+                            </div>
+                        </div>
                     </div>
-                    <div id="typology-bars" class="space-y-2.5 text-xs">
-                        <div>
-                            <div class="flex justify-between font-bold mb-1"><span>Fundamentación</span><span id="typ-fund-txt">0 / 0 cr.</span></div>
-                            <div class="h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div id="typ-fund-bar" class="h-full bg-emerald-500 rounded-full transition-all" style="width: 0%"></div></div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between font-bold mb-1"><span>Disciplinar / Profesional</span><span id="typ-disc-txt">0 / 0 cr.</span></div>
-                            <div class="h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div id="typ-disc-bar" class="h-full bg-blue-500 rounded-full transition-all" style="width: 0%"></div></div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between font-bold mb-1"><span>Libre Elección</span><span id="typ-libre-txt">0 / 0 cr.</span></div>
-                            <div class="h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div id="typ-libre-bar" class="h-full bg-amber-500 rounded-full transition-all" style="width: 0%"></div></div>
+                    <div class="lg:col-span-5 p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
+                        <h3 class="font-extrabold text-sm text-slate-900 dark:text-white mb-2">Distribución de Créditos</h3>
+                        <div class="relative h-48 w-full flex-1 flex items-center justify-center">
+                            <canvas id="kp-credits-chart"></canvas>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Pestaña 2: Malla Curricular Oficial Interactiva -->
-            <section id="demo-panel-malla" class="hidden space-y-4">
+            <!-- Pestaña 2: Malla Curricular Oficial + Simulador "¿Cuánto necesito?" -->
+            <section id="demo-panel-malla" class="hidden space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
                     <div>
-                        <h3 class="text-sm font-black text-slate-900 dark:text-white">Malla Curricular Oficial Interactiva</h3>
-                        <p class="text-[11px] text-slate-500">Toca el estado de cualquier materia o edita su nota. Se guarda automáticamente.</p>
+                        <h3 class="text-sm font-black text-slate-900 dark:text-white">Malla Curricular Oficial & Simulador</h3>
+                        <p class="text-[11px] text-slate-500">Toca el estado de cualquier materia o edita su nota. Se guarda automáticamente en la nube.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
                         <button type="button" onclick="openAddCourseModal()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5">
@@ -1034,40 +1086,57 @@
                     </div>
                 </div>
 
+                <!-- Calculadora Rápida Integrada -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                    <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 mb-1">Nota actual (promedio)</label>
+                            <input id="calc-current" type="number" step="0.1" min="0" max="5" value="3.4" oninput="recalcNeededGrade()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 mb-1">% evaluado hasta ahora</label>
+                            <input id="calc-pct" type="number" step="5" min="5" max="95" value="60" oninput="recalcNeededGrade()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 mb-1">Meta final deseada</label>
+                            <input id="calc-target" type="number" step="0.1" min="3" max="5" value="3.0" oninput="recalcNeededGrade()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                        </div>
+                    </div>
+                    <div id="calc-result-box" class="lg:col-span-4 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-center">
+                        <div class="text-[10px] font-bold text-emerald-700 dark:text-emerald-300">¿Cuánto necesito en el <span id="calc-rem-pct">40%</span> restante?</div>
+                        <div id="calc-needed-val" class="text-2xl font-black text-emerald-600 dark:text-emerald-400">2.40</div>
+                    </div>
+                </div>
+
                 <!-- Contenedor dinámico agrupado por semestres -->
                 <div id="malla-semesters-container" class="space-y-5"></div>
             </section>
 
-            <!-- Pestaña 3: Calculadora "¿Cuánto necesito?" -->
-            <section id="demo-panel-calculadora" class="hidden">
-                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+            <!-- Pestaña 3: Mapa Curricular (Columnas por Semestre) -->
+            <section id="demo-panel-mapa" class="hidden space-y-4">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <h3 class="text-base font-black text-slate-900 dark:text-white">Calculadora "¿Cuánto necesito para pasar?"</h3>
-                        <p class="text-xs text-slate-500">Ingresa tus cortes actuales (0.0 a 5.0) y tu meta para saber cuánto necesitas en el porcentaje restante.</p>
+                        <h3 class="text-sm font-black text-slate-900 dark:text-white">Mapa Curricular Horizontal</h3>
+                        <p class="text-[11px] text-slate-500">Vista panorámica de tu plan de estudios por columnas de semestre.</p>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <div>
-                            <label class="block text-[11px] font-bold mb-1">Nota actual (promedio)</label>
-                            <input id="calc-current" type="number" step="0.1" min="0" max="5" value="3.4" oninput="recalcNeededGrade()" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-bold mb-1">% evaluado hasta ahora</label>
-                            <input id="calc-pct" type="number" step="5" min="5" max="95" value="60" oninput="recalcNeededGrade()" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-bold mb-1">Meta final deseada</label>
-                            <input id="calc-target" type="number" step="0.1" min="3" max="5" value="3.0" oninput="recalcNeededGrade()" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold">
-                        </div>
-                    </div>
-                    <div id="calc-result-box" class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-center">
-                        <div class="text-xs font-bold text-emerald-700 dark:text-emerald-300">Necesitas en el <span id="calc-rem-pct">40%</span> restante:</div>
-                        <div id="calc-needed-val" class="text-4xl font-black text-emerald-600 dark:text-emerald-400 mt-1">2.40</div>
+                    <div class="flex gap-2 text-[10px] font-extrabold">
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">● Aprobada</span>
+                        <span class="px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300">● Cursando</span>
+                        <span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">○ Disponible</span>
                     </div>
                 </div>
+                <div id="mapa-columns-container" class="overflow-x-auto pb-3"></div>
             </section>
 
-            <!-- Pestaña 4: Horario Demo -->
-            <section id="demo-panel-horario" class="hidden">
+            <!-- Pestaña 4: Horario & Inscripción -->
+            <section id="demo-panel-horario" class="hidden space-y-4">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-sm font-black text-slate-900 dark:text-white">Horario Semanal Activo</h3>
+                        <p class="text-[11px] text-slate-500">Visualiza tus bloques de clase presenciales y virtuales sin cruces.</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-cyan-100 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-300 text-[10px] font-extrabold">Sin cruces detectados</span>
+                </div>
                 <div class="overflow-x-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                     <table class="w-full text-xs text-left">
                         <thead class="bg-slate-50 dark:bg-slate-800/70 text-slate-500 font-extrabold uppercase text-[10px]">
@@ -1102,16 +1171,63 @@
                 </div>
             </section>
 
-            <!-- Pestaña 5: Agenda de Parciales -->
+            <!-- Pestaña 5: Agenda & Parciales -->
             <section id="demo-panel-agenda" class="hidden space-y-4">
                 <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3">
-                    <h3 class="text-sm font-black text-slate-900 dark:text-white">Próximos Parciales y Entregas</h3>
+                    <h3 class="text-sm font-black text-slate-900 dark:text-white">Agenda de Parciales y Entregas</h3>
                     <form onsubmit="addAgendaEvent(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2">
                         <input id="ag-title" type="text" required placeholder="Ej: Parcial 1 Cálculo" class="sm:col-span-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
                         <input id="ag-date" type="date" required class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
                         <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">+ Agregar</button>
                     </form>
                     <div id="agenda-list" class="space-y-2 pt-2"></div>
+                </div>
+            </section>
+
+            <!-- Pestaña 6: Niveles de Repaso (XP) -->
+            <section id="demo-panel-repaso" class="hidden space-y-4">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-sm font-black text-slate-900 dark:text-white">Ruta de Repaso Pre-Parcial (XP)</h3>
+                            <p class="text-[11px] text-slate-500">Completa bloques diarios de estudio y acumula experiencia.</p>
+                        </div>
+                        <span id="kp-xp-badge" class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-xs font-black">⚡ 120 XP</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="p-4 rounded-2xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/60 dark:bg-emerald-950/30 space-y-2">
+                            <span class="text-[10px] font-black text-emerald-700 dark:text-emerald-300">NIVEL 1 • +40 XP</span>
+                            <div class="text-xs font-extrabold">Conceptos Clave</div>
+                            <button type="button" onclick="gainKpXp(40)" class="w-full py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-extrabold">Completar reto</button>
+                        </div>
+                        <div class="p-4 rounded-2xl border border-blue-200 dark:border-blue-800 bg-blue-50/60 dark:bg-blue-950/30 space-y-2">
+                            <span class="text-[10px] font-black text-blue-700 dark:text-blue-300">NIVEL 2 • +60 XP</span>
+                            <div class="text-xs font-extrabold">Ejercicios Tipo Parcial</div>
+                            <button type="button" onclick="gainKpXp(60)" class="w-full py-1.5 rounded-lg bg-blue-600 text-white text-[11px] font-extrabold">Completar reto</button>
+                        </div>
+                        <div class="p-4 rounded-2xl border border-purple-200 dark:border-purple-800 bg-purple-50/60 dark:bg-purple-950/30 space-y-2">
+                            <span class="text-[10px] font-black text-purple-700 dark:text-purple-300">NIVEL 3 • +100 XP</span>
+                            <div class="text-xs font-extrabold">Simulacro Final</div>
+                            <button type="button" onclick="gainKpXp(100)" class="w-full py-1.5 rounded-lg bg-purple-600 text-white text-[11px] font-extrabold">Completar reto</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pestaña 7: Apuntes & IA -->
+            <section id="demo-panel-apuntes" class="hidden space-y-4">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+                    <div>
+                        <h3 class="text-sm font-black text-slate-900 dark:text-white">Apuntes & Resúmenes IA</h3>
+                        <p class="text-[11px] text-slate-500">Pega tus notas de clase o ideas clave para organizar un resumen rápido de estudio.</p>
+                    </div>
+                    <textarea id="kp-notes-input" rows="5" placeholder="Pega aquí tus apuntes de clase..." class="w-full p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:border-emerald-500"></textarea>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="generateQuickSummary()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Generar Resumen Rápido
+                        </button>
+                    </div>
+                    <div id="kp-notes-output" class="hidden p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs leading-relaxed"></div>
                 </div>
             </section>
         </main>
@@ -1191,27 +1307,134 @@
         }
 
         function switchDemoTab(tab) {
-            ['resumen', 'malla', 'calculadora', 'horario', 'agenda'].forEach(name => {
+            const allTabs = ['resumen', 'malla', 'mapa', 'horario', 'agenda', 'repaso', 'apuntes'];
+            allTabs.forEach(name => {
                 const panel = document.getElementById('demo-panel-' + name);
                 if (panel) panel.classList.toggle('hidden', name !== tab);
             });
             document.querySelectorAll('.demo-tab-btn').forEach(btn => {
                 const active = btn.dataset.tab === tab;
                 btn.className = active
-                    ? 'demo-tab-btn px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold transition-all'
-                    : 'demo-tab-btn px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all';
+                    ? 'demo-tab-btn px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold transition-all'
+                    : 'demo-tab-btn px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all';
+            });
+            document.querySelectorAll('.kp-nav-item').forEach(btn => {
+                const active = btn.dataset.nav === tab;
+                btn.className = active
+                    ? 'kp-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 transition-colors'
+                    : 'kp-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors';
             });
             const pill = document.getElementById('current-section-pill');
             if (pill) {
                 const labels = {
                     resumen: 'Resumen & Promedios',
-                    malla: 'Malla Curricular',
-                    calculadora: '¿Cuánto necesito?',
-                    horario: 'Horario Semanal',
-                    agenda: 'Agenda de Parciales'
+                    malla: 'Malla & Simulador',
+                    mapa: 'Mapa Curricular',
+                    horario: 'Horario & Inscripción',
+                    agenda: 'Agenda & Parciales',
+                    repaso: 'Niveles de Repaso (XP)',
+                    apuntes: 'Apuntes & IA'
                 };
                 pill.textContent = labels[tab] || 'Resumen & Promedios';
             }
+            if (tab === 'mapa') renderMapaColumns();
+            if (tab === 'resumen') renderCreditsChart();
+        }
+
+        function toggleKpSidebar(open) {
+            const sidebar = document.getElementById('kp-sidebar');
+            const overlay = document.getElementById('kp-sidebar-overlay');
+            if (!sidebar || !overlay) return;
+            if (open) {
+                overlay.classList.remove('hidden');
+                sidebar.classList.remove('-translate-x-full');
+            } else {
+                overlay.classList.add('hidden');
+                sidebar.classList.add('-translate-x-full');
+            }
+        }
+
+        function toggleKpPrivacy() {
+            const active = document.body.classList.toggle('privacy-active');
+            const btn = document.getElementById('btn-kp-privacy');
+            if (btn) btn.innerHTML = active ? '<i class="fa-solid fa-eye-slash text-emerald-600"></i>' : '<i class="fa-solid fa-eye"></i>';
+        }
+
+        let kpCreditsChartInstance = null;
+        function renderCreditsChart() {
+            const canvas = document.getElementById('kp-credits-chart');
+            if (!canvas || typeof Chart === 'undefined') return;
+            const courses = window.kpState.courses || [];
+            const appCr = courses.filter(c => c.state === 'aprobada').reduce((s, c) => s + (Number(c.credits) || 0), 0);
+            const curCr = courses.filter(c => c.state === 'cursando').reduce((s, c) => s + (Number(c.credits) || 0), 0);
+            const penCr = courses.filter(c => c.state !== 'aprobada' && c.state !== 'cursando').reduce((s, c) => s + (Number(c.credits) || 0), 0);
+            if (kpCreditsChartInstance) kpCreditsChartInstance.destroy();
+            kpCreditsChartInstance = new Chart(canvas, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Aprobados', 'Cursando', 'Pendientes'],
+                    datasets: [{
+                        data: [appCr, curCr, penCr],
+                        backgroundColor: ['#10b981', '#f59e0b', '#cbd5e1'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom', labels: { font: { size: 11, weight: 'bold' } } } },
+                    cutout: '66%'
+                }
+            });
+        }
+
+        function renderMapaColumns() {
+            const container = document.getElementById('mapa-columns-container');
+            if (!container) return;
+            const courses = window.kpState.courses || [];
+            const bySem = {};
+            courses.forEach(c => {
+                const s = c.sem || 1;
+                if (!bySem[s]) bySem[s] = [];
+                bySem[s].push(c);
+            });
+            const sems = Object.keys(bySem).sort((a, b) => Number(a) - Number(b));
+            container.innerHTML = `<div class="flex gap-4 min-w-max">${sems.map(sem => `
+                <div class="w-56 shrink-0 space-y-2.5">
+                    <div class="text-center text-[10px] font-black uppercase tracking-wider text-slate-500 bg-slate-100 dark:bg-slate-800 py-1.5 rounded-xl">Semestre ${sem}</div>
+                    ${bySem[sem].map(c => {
+                        const cls = c.state === 'aprobada'
+                            ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40'
+                            : c.state === 'cursando'
+                                ? 'border-amber-400 bg-amber-50 dark:bg-amber-950/40'
+                                : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900';
+                        return `<button type="button" onclick="cycleKpCourseState('${c.id}'); renderMapaColumns();" class="w-full text-left p-3 rounded-2xl border-2 ${cls} transition-all hover:scale-[1.02]">
+                            <div class="text-[9px] font-bold text-slate-400">${c.type} • ${c.credits} cr.</div>
+                            <div class="text-xs font-extrabold text-slate-900 dark:text-white mt-0.5 leading-snug">${c.name}</div>
+                        </button>`;
+                    }).join('')}
+                </div>`).join('')}</div>`;
+        }
+
+        let kpXpTotal = 120;
+        function gainKpXp(amount) {
+            kpXpTotal += amount;
+            const el = document.getElementById('kp-xp-badge');
+            if (el) el.textContent = `⚡ ${kpXpTotal} XP`;
+        }
+
+        function generateQuickSummary() {
+            const text = (document.getElementById('kp-notes-input')?.value || '').trim();
+            const out = document.getElementById('kp-notes-output');
+            if (!out) return;
+            if (!text) {
+                out.classList.remove('hidden');
+                out.innerHTML = '<span class="text-amber-600 font-bold">Escribe o pega algunos apuntes primero.</span>';
+                return;
+            }
+            const sentences = text.split(/(?<=[.!?])\s+|\n+/).filter(Boolean).slice(0, 4);
+            out.classList.remove('hidden');
+            out.innerHTML = `<div class="font-extrabold text-emerald-700 dark:text-emerald-300 mb-1.5"><i class="fa-solid fa-sparkles mr-1"></i> Puntos clave extraídos:</div><ul class="list-disc pl-4 space-y-1">${sentences.map(s => `<li>${s}</li>`).join('')}</ul>`;
         }
 
         function getOfficialCoursesCopy(career) {
