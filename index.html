@@ -962,8 +962,10 @@
                 </div>
                 <div class="flex flex-wrap gap-2">
                     <button type="button" onclick="switchDemoTab('resumen')" class="demo-tab-btn px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold transition-all" data-tab="resumen">Resumen</button>
-                    <button type="button" onclick="switchDemoTab('malla')" class="demo-tab-btn px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all" data-tab="malla">Malla</button>
+                    <button type="button" onclick="switchDemoTab('malla')" class="demo-tab-btn px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all" data-tab="malla">Malla Oficial</button>
+                    <button type="button" onclick="switchDemoTab('calculadora')" class="demo-tab-btn px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all" data-tab="calculadora">¿Cuánto necesito?</button>
                     <button type="button" onclick="switchDemoTab('horario')" class="demo-tab-btn px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all" data-tab="horario">Horario</button>
+                    <button type="button" onclick="switchDemoTab('agenda')" class="demo-tab-btn px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all" data-tab="agenda">Agenda</button>
                 </div>
             </div>
 
@@ -972,82 +974,98 @@
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
                     <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                         <div class="text-[11px] font-bold text-slate-500">P.A.P.A. Acumulado</div>
-                        <div class="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400 mt-1">4.25</div>
-                        <div class="text-[10px] text-slate-400 mt-1">Excelente rendimiento</div>
+                        <div id="kpi-papa" class="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400 mt-1">0.00</div>
+                        <div id="kpi-papa-label" class="text-[10px] text-slate-400 mt-1">Marca tus notas en Malla</div>
                     </div>
                     <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                        <div class="text-[11px] font-bold text-slate-500">P.A.P.I. Semestre</div>
-                        <div class="text-2xl sm:text-3xl font-black text-blue-600 dark:text-blue-400 mt-1">4.40</div>
-                        <div class="text-[10px] text-slate-400 mt-1">Proyección actual</div>
+                        <div class="text-[11px] font-bold text-slate-500">Materias Aprobadas</div>
+                        <div id="kpi-approved" class="text-2xl sm:text-3xl font-black text-blue-600 dark:text-blue-400 mt-1">0 <span class="text-sm font-bold text-slate-400">/ 0</span></div>
+                        <div class="text-[10px] text-slate-400 mt-1">En tu plan de estudios</div>
                     </div>
                     <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                         <div class="text-[11px] font-bold text-slate-500">Créditos Aprobados</div>
-                        <div class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">88 <span class="text-sm font-bold text-slate-400">/ 177</span></div>
-                        <div class="text-[10px] text-emerald-600 font-bold mt-1">50% del plan completado</div>
+                        <div id="kpi-credits" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">0 <span class="text-sm font-bold text-slate-400">/ 0</span></div>
+                        <div id="kpi-credits-pct" class="text-[10px] text-emerald-600 font-bold mt-1">0% del plan completado</div>
                     </div>
                     <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                        <div class="text-[11px] font-bold text-slate-500">Próximo Parcial</div>
-                        <div class="text-2xl sm:text-3xl font-black text-amber-500 mt-1">3 días</div>
-                        <div class="text-[10px] text-slate-400 mt-1">Cálculo Integral (30%)</div>
+                        <div class="text-[11px] font-bold text-slate-500">Cursando Ahora</div>
+                        <div id="kpi-cursando" class="text-2xl sm:text-3xl font-black text-amber-500 mt-1">0</div>
+                        <div class="text-[10px] text-slate-400 mt-1">Asignaturas activas</div>
                     </div>
                 </div>
 
                 <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-                    <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">Progreso por Tipología de Créditos</h3>
-                    <div class="space-y-2.5 text-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">Progreso por Tipología de Créditos</h3>
+                        <button type="button" onclick="switchDemoTab('malla')" class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 hover:underline">Editar materias en Malla →</button>
+                    </div>
+                    <div id="typology-bars" class="space-y-2.5 text-xs">
                         <div>
-                            <div class="flex justify-between font-bold mb-1"><span>Fundamentación</span><span>42 / 62 cr.</span></div>
-                            <div class="h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-emerald-500 rounded-full" style="width: 68%"></div></div>
+                            <div class="flex justify-between font-bold mb-1"><span>Fundamentación</span><span id="typ-fund-txt">0 / 0 cr.</span></div>
+                            <div class="h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div id="typ-fund-bar" class="h-full bg-emerald-500 rounded-full transition-all" style="width: 0%"></div></div>
                         </div>
                         <div>
-                            <div class="flex justify-between font-bold mb-1"><span>Disciplinar / Profesional</span><span>32 / 82 cr.</span></div>
-                            <div class="h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-blue-500 rounded-full" style="width: 39%"></div></div>
+                            <div class="flex justify-between font-bold mb-1"><span>Disciplinar / Profesional</span><span id="typ-disc-txt">0 / 0 cr.</span></div>
+                            <div class="h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div id="typ-disc-bar" class="h-full bg-blue-500 rounded-full transition-all" style="width: 0%"></div></div>
                         </div>
                         <div>
-                            <div class="flex justify-between font-bold mb-1"><span>Libre Elección</span><span>14 / 33 cr.</span></div>
-                            <div class="h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-amber-500 rounded-full" style="width: 42%"></div></div>
+                            <div class="flex justify-between font-bold mb-1"><span>Libre Elección</span><span id="typ-libre-txt">0 / 0 cr.</span></div>
+                            <div class="h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div id="typ-libre-bar" class="h-full bg-amber-500 rounded-full transition-all" style="width: 0%"></div></div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Pestaña 2: Malla Curricular Demo -->
+            <!-- Pestaña 2: Malla Curricular Oficial Interactiva -->
             <section id="demo-panel-malla" class="hidden space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border-2 border-emerald-500">
-                        <div class="text-[10px] font-bold text-slate-500">SEMESTRE I • 4 CR.</div>
-                        <div class="text-sm font-extrabold mt-0.5">Cálculo Diferencial</div>
-                        <div class="text-xs font-bold text-emerald-700 dark:text-emerald-400 mt-2">✓ Aprobada • Nota: 4.3</div>
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+                    <div>
+                        <h3 class="text-sm font-black text-slate-900 dark:text-white">Malla Curricular Oficial Interactiva</h3>
+                        <p class="text-[11px] text-slate-500">Toca el estado de cualquier materia o edita su nota. Se guarda automáticamente.</p>
                     </div>
-                    <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border-2 border-emerald-500">
-                        <div class="text-[10px] font-bold text-slate-500">SEMESTRE I • 3 CR.</div>
-                        <div class="text-sm font-extrabold mt-0.5">Programación I</div>
-                        <div class="text-xs font-bold text-emerald-700 dark:text-emerald-400 mt-2">✓ Aprobada • Nota: 4.6</div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="openAddCourseModal()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i> Agregar Materia
+                        </button>
+                        <button type="button" onclick="reloadOfficialTemplate()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-extrabold">
+                            <i class="fa-solid fa-rotate mr-1"></i> Recargar Oficial
+                        </button>
                     </div>
-                    <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border-2 border-amber-400">
-                        <div class="text-[10px] font-bold text-slate-500">SEMESTRE II • 4 CR.</div>
-                        <div class="text-sm font-extrabold mt-0.5">Cálculo Integral</div>
-                        <div class="text-xs font-bold text-amber-700 dark:text-amber-400 mt-2">● Cursando • Meta: 4.0</div>
+                </div>
+
+                <!-- Contenedor dinámico agrupado por semestres -->
+                <div id="malla-semesters-container" class="space-y-5"></div>
+            </section>
+
+            <!-- Pestaña 3: Calculadora "¿Cuánto necesito?" -->
+            <section id="demo-panel-calculadora" class="hidden">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+                    <div>
+                        <h3 class="text-base font-black text-slate-900 dark:text-white">Calculadora "¿Cuánto necesito para pasar?"</h3>
+                        <p class="text-xs text-slate-500">Ingresa tus cortes actuales (0.0 a 5.0) y tu meta para saber cuánto necesitas en el porcentaje restante.</p>
                     </div>
-                    <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700">
-                        <div class="text-[10px] font-bold text-slate-500">SEMESTRE III • 4 CR.</div>
-                        <div class="text-sm font-extrabold mt-0.5">Ecuaciones Diferenciales</div>
-                        <div class="text-xs font-bold text-slate-500 mt-2">○ Disponible</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-bold mb-1">Nota actual (promedio)</label>
+                            <input id="calc-current" type="number" step="0.1" min="0" max="5" value="3.4" oninput="recalcNeededGrade()" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold mb-1">% evaluado hasta ahora</label>
+                            <input id="calc-pct" type="number" step="5" min="5" max="95" value="60" oninput="recalcNeededGrade()" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold mb-1">Meta final deseada</label>
+                            <input id="calc-target" type="number" step="0.1" min="3" max="5" value="3.0" oninput="recalcNeededGrade()" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold">
+                        </div>
                     </div>
-                    <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700">
-                        <div class="text-[10px] font-bold text-slate-500">SEMESTRE III • 3 CR.</div>
-                        <div class="text-sm font-extrabold mt-0.5">Bioquímica General</div>
-                        <div class="text-xs font-bold text-slate-500 mt-2">○ Disponible</div>
-                    </div>
-                    <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700">
-                        <div class="text-[10px] font-bold text-slate-500">SEMESTRE IV • 4 CR.</div>
-                        <div class="text-sm font-extrabold mt-0.5">Microbiología</div>
-                        <div class="text-xs font-bold text-slate-400 mt-2">🔒 Bloqueada</div>
+                    <div id="calc-result-box" class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-center">
+                        <div class="text-xs font-bold text-emerald-700 dark:text-emerald-300">Necesitas en el <span id="calc-rem-pct">40%</span> restante:</div>
+                        <div id="calc-needed-val" class="text-4xl font-black text-emerald-600 dark:text-emerald-400 mt-1">2.40</div>
                     </div>
                 </div>
             </section>
 
-            <!-- Pestaña 3: Horario Demo -->
+            <!-- Pestaña 4: Horario Demo -->
             <section id="demo-panel-horario" class="hidden">
                 <div class="overflow-x-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                     <table class="w-full text-xs text-left">
@@ -1082,18 +1100,97 @@
                     </table>
                 </div>
             </section>
+
+            <!-- Pestaña 5: Agenda de Parciales -->
+            <section id="demo-panel-agenda" class="hidden space-y-4">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3">
+                    <h3 class="text-sm font-black text-slate-900 dark:text-white">Próximos Parciales y Entregas</h3>
+                    <form onsubmit="addAgendaEvent(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+                        <input id="ag-title" type="text" required placeholder="Ej: Parcial 1 Cálculo" class="sm:col-span-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+                        <input id="ag-date" type="date" required class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">+ Agregar</button>
+                    </form>
+                    <div id="agenda-list" class="space-y-2 pt-2"></div>
+                </div>
+            </section>
         </main>
     </div>
 
     <script>
+        // Base de datos de Mallas Oficiales (Sede de La Paz - UNAL)
+        window.OFFICIAL_CURRICULA = {
+            "Ingeniería Biológica": [
+                { id: "ib1", sem: 1, name: "Cálculo Diferencial", credits: 4, type: "Fundamentación", state: "disponible", grade: null },
+                { id: "ib2", sem: 1, name: "Química Básica", credits: 4, type: "Fundamentación", state: "disponible", grade: null },
+                { id: "ib3", sem: 1, name: "Biología General", credits: 3, type: "Fundamentación", state: "disponible", grade: null },
+                { id: "ib4", sem: 1, name: "Introducción a la Ing. Biológica", credits: 3, type: "Disciplinar", state: "disponible", grade: null },
+                { id: "ib5", sem: 2, name: "Cálculo Integral", credits: 4, type: "Fundamentación", state: "disponible", grade: null },
+                { id: "ib6", sem: 2, name: "Física Mecánica", credits: 4, type: "Fundamentación", state: "disponible", grade: null },
+                { id: "ib7", sem: 2, name: "Química Orgánica", credits: 4, type: "Fundamentación", state: "disponible", grade: null },
+                { id: "ib8", sem: 2, name: "Programación de Computadores", credits: 3, type: "Fundamentación", state: "disponible", grade: null },
+                { id: "ib9", sem: 3, name: "Ecuaciones Diferenciales", credits: 4, type: "Fundamentación", state: "disponible", grade: null },
+                { id: "ib10", sem: 3, name: "Bioquímica", credits: 4, type: "Disciplinar", state: "disponible", grade: null },
+                { id: "ib11", sem: 3, name: "Termodinámica", credits: 3, type: "Disciplinar", state: "disponible", grade: null },
+                { id: "ib12", sem: 4, name: "Microbiología General", credits: 4, type: "Disciplinar", state: "disponible", grade: null },
+                { id: "ib13", sem: 4, name: "Balances de Materia y Energía", credits: 3, type: "Disciplinar", state: "disponible", grade: null },
+                { id: "ib14", sem: 4, name: "Electiva Libre Elección I", credits: 3, type: "Libre Elección", state: "disponible", grade: null }
+            ],
+            "Ingeniería Mecatrónica": [
+                { id: "im1", sem: 1, name: "Cálculo Diferencial", credits: 4, type: "Fundamentación", state: "disponible", grade: null },
+                { id: "im2", sem: 1, name: "Álgebra Lineal", credits: 4, type: "Fundamentación", state: "disponible", grade: null },
+                { id: "im3", sem: 1, name: "Programación de Computadores", credits: 3, type: "Fundamentación", state: "disponible", grade: null },
+                { id: "im4", sem: 2, name: "Cálculo Integral", credits: 4, type: "Fundamentación", state: "disponible", grade: null },
+                { id: "im5", sem: 2, name: "Física Mecánica", credits: 4, type: "Fundamentación", state: "disponible", grade: null },
+                { id: "im6", sem: 2, name: "Dibujo Básico", credits: 3, type: "Disciplinar", state: "disponible", grade: null },
+                { id: "im7", sem: 3, name: "Ecuaciones Diferenciales", credits: 4, type: "Fundamentación", state: "disponible", grade: null },
+                { id: "im8", sem: 3, name: "Circuitos Eléctricos I", credits: 4, type: "Disciplinar", state: "disponible", grade: null },
+                { id: "im9", sem: 4, name: "Electrónica Análoga I", credits: 4, type: "Disciplinar", state: "disponible", grade: null },
+                { id: "im10", sem: 4, name: "Electiva Libre Elección I", credits: 3, type: "Libre Elección", state: "disponible", grade: null }
+            ],
+            "Biología": [
+                { id: "bi1", sem: 1, name: "Biología General", credits: 4, type: "Fundamentación", state: "disponible", grade: null },
+                { id: "bi2", sem: 1, name: "Química Básica", credits: 4, type: "Fundamentación", state: "disponible", grade: null },
+                { id: "bi3", sem: 2, name: "Botánica General", credits: 4, type: "Disciplinar", state: "disponible", grade: null },
+                { id: "bi4", sem: 2, name: "Zoología de Invertebrados", credits: 4, type: "Disciplinar", state: "disponible", grade: null },
+                { id: "bi5", sem: 3, name: "Genética General", credits: 4, type: "Disciplinar", state: "disponible", grade: null },
+                { id: "bi6", sem: 3, name: "Electiva Libre Elección I", credits: 3, type: "Libre Elección", state: "disponible", grade: null }
+            ],
+            "Estadística": [
+                { id: "es1", sem: 1, name: "Cálculo Diferencial", credits: 4, type: "Fundamentación", state: "disponible", grade: null },
+                { id: "es2", sem: 1, name: "Estadística Descriptiva", credits: 4, type: "Disciplinar", state: "disponible", grade: null },
+                { id: "es3", sem: 2, name: "Cálculo Integral", credits: 4, type: "Fundamentación", state: "disponible", grade: null },
+                { id: "es4", sem: 2, name: "Probabilidad", credits: 4, type: "Disciplinar", state: "disponible", grade: null },
+                { id: "es5", sem: 3, name: "Inferencia Estadística", credits: 4, type: "Disciplinar", state: "disponible", grade: null }
+            ],
+            "Gestión Cultural y Comunicativa": [
+                { id: "gc1", sem: 1, name: "Teoría de la Cultura", credits: 3, type: "Fundamentación", state: "disponible", grade: null },
+                { id: "gc2", sem: 1, name: "Comunicación y Sociedad", credits: 3, type: "Fundamentación", state: "disponible", grade: null },
+                { id: "gc3", sem: 2, name: "Gestión de Proyectos Culturales", credits: 4, type: "Disciplinar", state: "disponible", grade: null },
+                { id: "gc4", sem: 2, name: "Electiva Libre Elección I", credits: 3, type: "Libre Elección", state: "disponible", grade: null }
+            ],
+            "Geografía": [
+                { id: "ge1", sem: 1, name: "Introducción a la Geografía", credits: 3, type: "Fundamentación", state: "disponible", grade: null },
+                { id: "ge2", sem: 1, name: "Cartografía Básica", credits: 4, type: "Disciplinar", state: "disponible", grade: null },
+                { id: "ge3", sem: 2, name: "Sistemas de Información Geográfica", credits: 4, type: "Disciplinar", state: "disponible", grade: null },
+                { id: "ge4", sem: 2, name: "Electiva Libre Elección I", credits: 3, type: "Libre Elección", state: "disponible", grade: null }
+            ]
+        };
+
+        window.kpState = {
+            career: "Ingeniería Biológica",
+            courses: [],
+            agenda: []
+        };
+
         function exitDemoToLanding() {
             const authScreen = document.getElementById('auth-gate-screen');
             const appShell = document.getElementById('main-app-shell');
             if (appShell) appShell.classList.add('hidden');
             if (authScreen) authScreen.classList.remove('hidden');
         }
+
         function switchDemoTab(tab) {
-            ['resumen', 'malla', 'horario'].forEach(name => {
+            ['resumen', 'malla', 'calculadora', 'horario', 'agenda'].forEach(name => {
                 const panel = document.getElementById('demo-panel-' + name);
                 if (panel) panel.classList.toggle('hidden', name !== tab);
             });
@@ -1105,10 +1202,219 @@
             });
             const pill = document.getElementById('current-section-pill');
             if (pill) {
-                const labels = { resumen: 'Resumen & Promedios', malla: 'Malla Curricular', horario: 'Horario Semanal' };
+                const labels = {
+                    resumen: 'Resumen & Promedios',
+                    malla: 'Malla Curricular',
+                    calculadora: '¿Cuánto necesito?',
+                    horario: 'Horario Semanal',
+                    agenda: 'Agenda de Parciales'
+                };
                 pill.textContent = labels[tab] || 'Resumen & Promedios';
             }
         }
+
+        function getOfficialCoursesCopy(career) {
+            const list = window.OFFICIAL_CURRICULA[career] || window.OFFICIAL_CURRICULA["Ingeniería Biológica"];
+            return list.map(c => ({ ...c }));
+        }
+
+        function persistKpState() {
+            if (typeof window.saveCloudAcademicData === 'function') {
+                window.saveCloudAcademicData(window.kpState.courses, window.kpState.agenda);
+            }
+        }
+
+        function renderMallaAndStats() {
+            const courses = window.kpState.courses || [];
+            // KPIs
+            const approved = courses.filter(c => c.state === 'aprobada');
+            const cursando = courses.filter(c => c.state === 'cursando');
+            const totalCr = courses.reduce((s, c) => s + (Number(c.credits) || 0), 0);
+            const appCr = approved.reduce((s, c) => s + (Number(c.credits) || 0), 0);
+            const graded = approved.filter(c => c.grade !== null && c.grade !== '' && !isNaN(Number(c.grade)));
+            const weightedSum = graded.reduce((s, c) => s + Number(c.grade) * (Number(c.credits) || 1), 0);
+            const weightedCr = graded.reduce((s, c) => s + (Number(c.credits) || 1), 0);
+            const papa = weightedCr > 0 ? (weightedSum / weightedCr).toFixed(2) : '0.00';
+
+            const setText = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+            setText('kpi-papa', papa);
+            setText('kpi-papa-label', weightedCr > 0 ? `Calculado con ${graded.length} materia(s)` : 'Marca tus notas en Malla');
+            setText('kpi-approved', `${approved.length} <span class="text-sm font-bold text-slate-400">/ ${courses.length}</span>`);
+            setText('kpi-credits', `${appCr} <span class="text-sm font-bold text-slate-400">/ ${totalCr}</span>`);
+            const pct = totalCr > 0 ? Math.round((appCr / totalCr) * 100) : 0;
+            setText('kpi-credits-pct', `${pct}% del plan completado`);
+            setText('kpi-cursando', cursando.length);
+
+            // Tipologías
+            const typDefs = [
+                { key: 'Fundamentación', txt: 'typ-fund-txt', bar: 'typ-fund-bar' },
+                { key: 'Disciplinar', txt: 'typ-disc-txt', bar: 'typ-disc-bar' },
+                { key: 'Libre Elección', txt: 'typ-libre-txt', bar: 'typ-libre-bar' }
+            ];
+            typDefs.forEach(t => {
+                const group = courses.filter(c => c.type === t.key);
+                const gTot = group.reduce((s, c) => s + (Number(c.credits) || 0), 0);
+                const gApp = group.filter(c => c.state === 'aprobada').reduce((s, c) => s + (Number(c.credits) || 0), 0);
+                setText(t.txt, `${gApp} / ${gTot} cr.`);
+                const barEl = document.getElementById(t.bar);
+                if (barEl) barEl.style.width = `${gTot > 0 ? Math.round((gApp / gTot) * 100) : 0}%`;
+            });
+
+            // Agrupar Malla por semestres
+            const container = document.getElementById('malla-semesters-container');
+            if (!container) return;
+            if (!courses.length) {
+                container.innerHTML = `<div class="p-8 text-center rounded-2xl bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500">Aún no tienes materias. Pulsa <strong>+ Agregar Materia</strong> o <strong>Recargar Oficial</strong>.</div>`;
+                return;
+            }
+            const bySem = {};
+            courses.forEach(c => {
+                const s = c.sem || 1;
+                if (!bySem[s]) bySem[s] = [];
+                bySem[s].push(c);
+            });
+            container.innerHTML = Object.keys(bySem).sort((a, b) => Number(a) - Number(b)).map(sem => {
+                const cards = bySem[sem].map(c => {
+                    const st = c.state || 'disponible';
+                    const cls = st === 'aprobada'
+                        ? 'border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/30'
+                        : st === 'cursando'
+                            ? 'border-amber-400 bg-amber-50/70 dark:bg-amber-950/30'
+                            : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900';
+                    const badge = st === 'aprobada'
+                        ? '<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold">✓ Aprobada</span>'
+                        : st === 'cursando'
+                            ? '<span class="px-2 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-extrabold">● Cursando</span>'
+                            : '<span class="px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-[10px] font-extrabold">○ Disponible</span>';
+                    return `
+                        <div class="p-4 rounded-2xl border-2 ${cls} flex flex-col justify-between gap-2.5 transition-all">
+                            <div>
+                                <div class="flex items-center justify-between text-[10px] font-bold text-slate-500">
+                                    <span>${c.type} • ${c.credits} CR.</span>
+                                    <button type="button" onclick="deleteKpCourse('${c.id}')" class="text-slate-400 hover:text-rose-500" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                                </div>
+                                <div class="text-sm font-extrabold text-slate-900 dark:text-white mt-0.5">${c.name}</div>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 pt-1">
+                                <button type="button" onclick="cycleKpCourseState('${c.id}')">${badge}</button>
+                                <input type="number" step="0.1" min="0" max="5" placeholder="Nota" value="${c.grade ?? ''}"
+                                    onchange="updateKpCourseGrade('${c.id}', this.value)"
+                                    class="w-16 px-2 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-xs font-black text-center outline-none focus:border-emerald-500">
+                            </div>
+                        </div>`;
+                }).join('');
+                return `
+                    <div class="space-y-2.5">
+                        <div class="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Semestre ${sem}</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">${cards}</div>
+                    </div>`;
+            }).join('');
+        }
+
+        function cycleKpCourseState(id) {
+            const c = (window.kpState.courses || []).find(x => x.id === id);
+            if (!c) return;
+            const order = ['disponible', 'cursando', 'aprobada'];
+            c.state = order[(order.indexOf(c.state || 'disponible') + 1) % order.length];
+            renderMallaAndStats();
+            persistKpState();
+        }
+
+        function updateKpCourseGrade(id, val) {
+            const c = (window.kpState.courses || []).find(x => x.id === id);
+            if (!c) return;
+            const num = val === '' ? null : Math.max(0, Math.min(5, Number(val)));
+            c.grade = num;
+            if (num !== null && num >= 3.0) c.state = 'aprobada';
+            renderMallaAndStats();
+            persistKpState();
+        }
+
+        function deleteKpCourse(id) {
+            window.kpState.courses = (window.kpState.courses || []).filter(x => x.id !== id);
+            renderMallaAndStats();
+            persistKpState();
+        }
+
+        function openAddCourseModal() {
+            const name = prompt("Nombre de la materia:");
+            if (!name) return;
+            const sem = Math.max(1, Number(prompt("Semestre (ej: 1, 2, 3...):", "1")) || 1);
+            const credits = Math.max(1, Number(prompt("Número de créditos:", "3")) || 3);
+            window.kpState.courses.push({
+                id: 'c_' + Date.now(),
+                sem,
+                name: name.trim(),
+                credits,
+                type: 'Disciplinar',
+                state: 'disponible',
+                grade: null
+            });
+            renderMallaAndStats();
+            persistKpState();
+        }
+
+        function reloadOfficialTemplate() {
+            window.kpState.courses = getOfficialCoursesCopy(window.kpState.career);
+            renderMallaAndStats();
+            persistKpState();
+        }
+
+        function recalcNeededGrade() {
+            const cur = Number(document.getElementById('calc-current')?.value) || 0;
+            const pct = Math.min(95, Math.max(5, Number(document.getElementById('calc-pct')?.value) || 60));
+            const target = Number(document.getElementById('calc-target')?.value) || 3.0;
+            const rem = 100 - pct;
+            const needed = (target - cur * (pct / 100)) / (rem / 100);
+            const remEl = document.getElementById('calc-rem-pct');
+            const valEl = document.getElementById('calc-needed-val');
+            if (remEl) remEl.textContent = `${rem}%`;
+            if (valEl) valEl.textContent = needed <= 0 ? '¡Ya pasaste!' : needed.toFixed(2);
+        }
+
+        function renderAgenda() {
+            const list = document.getElementById('agenda-list');
+            if (!list) return;
+            const items = window.kpState.agenda || [];
+            if (!items.length) {
+                list.innerHTML = `<div class="text-xs text-slate-400 text-center py-4">No tienes parciales programados todavía.</div>`;
+                return;
+            }
+            list.innerHTML = items.map((ev, i) => `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs">
+                    <div>
+                        <div class="font-extrabold text-slate-900 dark:text-white">${ev.title}</div>
+                        <div class="text-[11px] text-slate-500"><i class="fa-regular fa-calendar mr-1"></i>${ev.date}</div>
+                    </div>
+                    <button type="button" onclick="removeAgendaEvent(${i})" class="text-slate-400 hover:text-rose-500"><i class="fa-solid fa-trash"></i></button>
+                </div>`).join('');
+        }
+
+        function addAgendaEvent(e) {
+            e.preventDefault();
+            const title = (document.getElementById('ag-title')?.value || '').trim();
+            const date = document.getElementById('ag-date')?.value || '';
+            if (!title || !date) return;
+            window.kpState.agenda.push({ title, date });
+            document.getElementById('ag-title').value = '';
+            renderAgenda();
+            persistKpState();
+        }
+
+        function removeAgendaEvent(idx) {
+            window.kpState.agenda.splice(idx, 1);
+            renderAgenda();
+            persistKpState();
+        }
+
+        // Inicializar demo
+        window.kpState.courses = getOfficialCoursesCopy("Ingeniería Biológica");
+        window.renderMallaAndStats = renderMallaAndStats;
+        window.renderAgenda = renderAgenda;
+        window.getOfficialCoursesCopy = getOfficialCoursesCopy;
+        window.switchDemoTab = switchDemoTab;
+        renderMallaAndStats();
+        renderAgenda();
     </script>
 
     <!-- ========================================================= -->
@@ -1194,7 +1500,34 @@
             if (authScreen) authScreen.classList.add("hidden");
             if (appShell) appShell.classList.remove("hidden");
             setUserHeader(profile, user);
+
+            // Cargar carrera, malla y agenda reales del estudiante
+            const career = (profile && profile.career) || "Ingeniería Biológica";
+            window.kpState.career = career;
+            if (profile && Array.isArray(profile.courses) && profile.courses.length) {
+                window.kpState.courses = profile.courses;
+            } else if (typeof window.getOfficialCoursesCopy === "function") {
+                window.kpState.courses = window.getOfficialCoursesCopy(career);
+            }
+            window.kpState.agenda = (profile && Array.isArray(profile.agenda)) ? profile.agenda : [];
+            if (typeof window.renderMallaAndStats === "function") window.renderMallaAndStats();
+            if (typeof window.renderAgenda === "function") window.renderAgenda();
         }
+
+        // Guardar cambios de malla/agenda en Firestore
+        window.saveCloudAcademicData = async function (courses, agenda) {
+            const user = auth ? auth.currentUser : null;
+            if (!user || !db) return;
+            try {
+                await setDoc(doc(db, "users", user.uid), {
+                    courses: courses || [],
+                    agenda: agenda || [],
+                    updatedAt: serverTimestamp()
+                }, { merge: true });
+            } catch (e) {
+                console.warn("No se pudo guardar en la nube:", e);
+            }
+        };
 
         // Guardar / actualizar perfil en Firestore
         async function saveUserProfile(uid, data) {
@@ -1311,31 +1644,40 @@
                 document.getElementById("auth-forms-container")?.classList.add("hidden");
                 document.getElementById("auth-onboarding-container")?.classList.remove("hidden");
             } catch (err) {
-                let msg = "No se pudo crear la cuenta.";
-                if (err.code === "auth/email-already-in-use") msg = "Este correo ya está registrado. Intenta iniciar sesión.";
-                if (err.code === "auth/weak-password") msg = "La contraseña debe tener al menos 6 caracteres.";
-                showInlineError("reg-error-msg", msg);
+                showInlineError("reg-error-msg", "No se pudo crear la cuenta: " + (err.message || err));
             } finally {
-                if (btn) { btn.disabled = false; btn.innerHTML = 'Crear Cuenta y Continuar <i class="fa-solid fa-user-plus ml-1"></i>'; }
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = 'Crear Cuenta y Continuar <i class="fa-solid fa-user-plus ml-1"></i>';
+                }
             }
         };
 
-        // 4. Finalizar onboarding guardando carrera y sede
-        async function completeOnboarding() {
+        // 4. Finalizar onboarding guardando carrera, sede y malla elegida
+        async function completeOnboarding(mode = 'template') {
             const career = document.getElementById("onb-career-input")?.value || "Ingeniería Biológica";
             const sede = document.getElementById("onb-sede-input")?.value || "Sede de La Paz";
+            const courses = mode === 'empty'
+                ? []
+                : (typeof window.getOfficialCoursesCopy === "function" ? window.getOfficialCoursesCopy(career) : []);
             const user = auth ? auth.currentUser : null;
             if (user && db) {
-                await saveUserProfile(user.uid, { career, sede });
+                await saveUserProfile(user.uid, { career, sede, courses, agenda: [] });
                 const snap = await getDoc(doc(db, "users", user.uid));
-                showAppShellForUser(snap.exists() ? snap.data() : { career, sede }, user);
-            } else if (typeof window.quickLoginDemoProfile === "function") {
-                window.quickLoginDemoProfile();
+                showAppShellForUser(snap.exists() ? snap.data() : { career, sede, courses }, user);
+            } else {
+                window.kpState.career = career;
+                window.kpState.courses = courses;
+                if (typeof window.renderMallaAndStats === "function") window.renderMallaAndStats();
+                if (typeof window.quickLoginDemoProfile === "function") window.quickLoginDemoProfile();
+            }
+            if (typeof window.switchDemoTab === "function") {
+                window.switchDemoTab('malla');
             }
         }
-        window.finishOnboardingWithTemplate = completeOnboarding;
-        window.finishOnboardingEmpty = completeOnboarding;
-        window.handleOnboardingPdfImport = function () { completeOnboarding(); };
+        window.finishOnboardingWithTemplate = () => completeOnboarding('template');
+        window.finishOnboardingEmpty = () => completeOnboarding('empty');
+        window.handleOnboardingPdfImport = function () { completeOnboarding('template'); };
 
         // 5. Cerrar sesión
         window.cloudSignOut = async function () {
