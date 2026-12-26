@@ -1,9 +1,8 @@
-
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="KardexPro">
-    <meta name="description" content="KardexPro: Gestor Académico, Simulador de Promedios y Créditos, Horarios, Agenda e IA de Estudio.">
-    <link id="pwa-manifest-link" rel="manifest" href="">
-    <link id="pwa-apple-icon" rel="apple-touch-icon" href="">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KardexPro | Gestor Académico, Horarios, Agenda e IA de Estudio</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -12,10 +11,12 @@
             darkMode: 'class',
             theme: {
                 extend: {
-                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
                 }
             }
-        }
+        };
     </script>
     <!-- Google Fonts: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -1685,9 +1686,11 @@
             // Forzar renderizado y abrir directamente la pestaña de Malla Oficial
             if (typeof window.renderMallaAndStats === "function") window.renderMallaAndStats();
             if (typeof window.renderAgenda === "function") window.renderAgenda();
-            if (typeof window.switchDemoTab === "function") {
-                window.switchDemoTab('malla');
-            }
+            setTimeout(() => {
+                if (typeof window.switchDemoTab === "function") {
+                    window.switchDemoTab('malla');
+                }
+            }, 0);
         }
         window.finishOnboardingWithTemplate = () => completeOnboarding('template');
         window.finishOnboardingEmpty = () => completeOnboarding('empty');
